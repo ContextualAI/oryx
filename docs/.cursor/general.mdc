@@ -4,7 +4,7 @@ alwaysApply: true
 
 ## For commands
 
-- For pnpm commands like `pnpm build` in `docs` directory, you always need to run it with all permissions (especially network permission).
+- For npm commands like `npm run build` in `docs` directory, you always need to run it with all permissions (especially network permission).
 
 ## For writing MDX contents
 

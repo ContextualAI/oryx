@@ -187,6 +187,7 @@ export function OryxChat({ prompt: initialPrompt }: OryxChatProps) {
             <RetrievalPreview
               contentId={selection.contentId}
               messageId={selection.messageId}
+              extras={selection.extras}
               onClose={() => setIsPreviewOpen(false)}
             />
           ) : null}

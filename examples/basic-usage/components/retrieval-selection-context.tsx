@@ -8,6 +8,7 @@ import { createContext, useContext, type ReactNode } from "react";
 export type RetrievalSelection = {
   contentId: string;
   messageId: string;
+  extras?: Record<string, unknown>;
 };
 
 type RetrievalSelectionContextPayload = {

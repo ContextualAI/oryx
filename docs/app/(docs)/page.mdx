@@ -38,7 +38,7 @@ For the first half of the guide, you only need `@contextualai/oryx-react`. The s
 > `@microsoft/fetch-event-source` is not required but recommended for handling SSE connections. GET request also works as long as it is proxied into POST request when sending to Contextual AI's API, but it has limitation on the search params length. Therefore, it is recommended to start SSE connection using a POST request, which is supported by `@microsoft/fetch-event-source`.
 
 ```bash
-pnpm install @contextualai/oryx-react @microsoft/fetch-event-source
+npm install @contextualai/oryx-react @microsoft/fetch-event-source
 ```
 
 # Step 2: Create a fetcher for SSE streaming <AnchorTag id="fetcher" />
@@ -118,7 +118,7 @@ The only exception is when using OIDC (available for enterprise plans, [contact 
 We provide a Node.js (TypeScript) proxy example compatible with any JavaScript runtime. You can adapt it to other languages or frameworks as needed.
 
 ```bash
-pnpm install @contextualai/oryx-proxy-node
+npm install @contextualai/oryx-proxy-node
 ```
 
 In Next.js, a single function call now exposes a POST endpoint that streams responses from Contextual AI directly to your frontend. For advanced scenarios like dynamic routing or custom error handling, see [proxy customization](/proxy).

@@ -5,7 +5,7 @@ Oryx Proxy is a lightweight SSE proxy utility for forwarding requests to Context
 ## Installation
 
 ```bash
-pnpm add @contextualai/oryx-proxy-node
+npm install @contextualai/oryx-proxy-node
 ```
 
 ## Basic Usage

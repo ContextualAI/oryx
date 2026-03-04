@@ -5,8 +5,8 @@ Source code for the Oryx documentation site.
 ## Development
 
 ```bash
-pnpm install
-pnpm dev
+npm install
+npm run dev
 ```
 
 The site runs at [localhost:4000](http://localhost:4000).

@@ -195,7 +195,13 @@ Returns tool call information for the current message, including filtering helpe
 > This hook must be used within `Oryx.Message.Agent` to access tool calls properly.
 
 ```tsx
-const { toolCalls, hasToolCalls, activeToolCalls, completedToolCalls, failedToolCalls } = useOryxToolCalls();
+const {
+  toolCalls,
+  hasToolCalls,
+  activeToolCalls,
+  completedToolCalls,
+  failedToolCalls,
+} = useOryxToolCalls();
 ```
 
 - <ParameterRow
@@ -247,7 +253,13 @@ Returns thinking/reasoning step information for the current message.
 > This hook must be used within `Oryx.Message.Agent` to access thinking steps properly.
 
 ```tsx
-const { thinkingSteps, hasThinking, activeThinking, completedThinking, currentThinking } = useOryxThinking();
+const {
+  thinkingSteps,
+  hasThinking,
+  activeThinking,
+  completedThinking,
+  currentThinking,
+} = useOryxThinking();
 ```
 
 - <ParameterRow
@@ -299,7 +311,14 @@ Returns workflow step information for the current message.
 > This hook must be used within `Oryx.Message.Agent` to access workflow steps properly.
 
 ```tsx
-const { workflowSteps, hasWorkflowSteps, activeSteps, completedSteps, failedSteps, currentStep } = useOryxWorkflowSteps();
+const {
+  workflowSteps,
+  hasWorkflowSteps,
+  activeSteps,
+  completedSteps,
+  failedSteps,
+  currentStep,
+} = useOryxWorkflowSteps();
 ```
 
 - <ParameterRow

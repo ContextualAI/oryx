@@ -15,7 +15,11 @@ Use `Oryx.CurrentStage` to display the current workflow stage (e.g., "retrieval"
 ```tsx
 "use client";
 
-import { Oryx, useOryxCurrentStage, useOryxStatus } from "@contextualai/oryx-react";
+import {
+  Oryx,
+  useOryxCurrentStage,
+  useOryxStatus,
+} from "@contextualai/oryx-react";
 
 function CurrentStageIndicator() {
   const { currentStage } = useOryxCurrentStage();
@@ -44,11 +48,7 @@ function CurrentStageIndicator() {
 Alternatively, use the component directly with a render prop:
 
 ```tsx
-<Oryx.CurrentStage
-  render={(stage) => (
-    <span>{stage}</span>
-  )}
-/>
+<Oryx.CurrentStage render={(stage) => <span>{stage}</span>} />
 ```
 
 # Showing tool calls
@@ -61,7 +61,11 @@ Use `Oryx.ToolCalls.*` to render lists of tool executions and `Oryx.ToolCall.*` 
 ```tsx
 "use client";
 
-import { Oryx, useOryxToolCalls, useOryxToolCallItem } from "@contextualai/oryx-react";
+import {
+  Oryx,
+  useOryxToolCalls,
+  useOryxToolCallItem,
+} from "@contextualai/oryx-react";
 
 // ---------- Tool call item ----------
 
@@ -76,24 +80,16 @@ function ToolCallItem() {
         )}
       />
       <Oryx.ToolCall.Name
-        render={(name) => (
-          <span className="tool-name">{name}</span>
-        )}
+        render={(name) => <span className="tool-name">{name}</span>}
       />
       <Oryx.ToolCall.Arguments
-        render={(args) => (
-          <pre>{JSON.stringify(args, null, 2)}</pre>
-        )}
+        render={(args) => <pre>{JSON.stringify(args, null, 2)}</pre>}
       />
       <Oryx.ToolCall.Output
-        render={(output) => (
-          <pre>{JSON.stringify(output, null, 2)}</pre>
-        )}
+        render={(output) => <pre>{JSON.stringify(output, null, 2)}</pre>}
       />
       <Oryx.ToolCall.Error
-        render={(error) => (
-          <span className="error">{error}</span>
-        )}
+        render={(error) => <span className="error">{error}</span>}
       />
     </div>
   );
@@ -129,7 +125,11 @@ Use `Oryx.Thinking.*` to render the agent's reasoning process. This is useful fo
 ```tsx
 "use client";
 
-import { Oryx, useOryxThinking, useOryxThinkingStepItem } from "@contextualai/oryx-react";
+import {
+  Oryx,
+  useOryxThinking,
+  useOryxThinkingStepItem,
+} from "@contextualai/oryx-react";
 
 // ---------- Thinking step item ----------
 
@@ -139,18 +139,16 @@ function ThinkingStepItem() {
   return (
     <div className="thinking-step">
       <Oryx.Thinking.Summary
-        render={(summary) => (
-          <div className="summary">{summary}</div>
-        )}
+        render={(summary) => <div className="summary">{summary}</div>}
       />
       <Oryx.Thinking.Content
-        render={(content) => (
-          <div className="content">{content}</div>
-        )}
+        render={(content) => <div className="content">{content}</div>}
       />
       <Oryx.Thinking.Status
         render={(isCompleted) =>
-          !isCompleted && <span className="thinking-indicator">Thinking...</span>
+          !isCompleted && (
+            <span className="thinking-indicator">Thinking...</span>
+          )
         }
       />
     </div>
@@ -190,7 +188,11 @@ Use `Oryx.WorkflowSteps.*` to render workflow progress for multi-step agent exec
 ```tsx
 "use client";
 
-import { Oryx, useOryxWorkflowSteps, useOryxWorkflowStepItem } from "@contextualai/oryx-react";
+import {
+  Oryx,
+  useOryxWorkflowSteps,
+  useOryxWorkflowStepItem,
+} from "@contextualai/oryx-react";
 
 // ---------- Workflow step item ----------
 
@@ -200,14 +202,10 @@ function WorkflowStepItem() {
   return (
     <div className="workflow-step">
       <Oryx.WorkflowStep.Name
-        render={(name) => (
-          <span className="step-name">{name}</span>
-        )}
+        render={(name) => <span className="step-name">{name}</span>}
       />
       <Oryx.WorkflowStep.Type
-        render={(type) => (
-          <span className="step-type">{type}</span>
-        )}
+        render={(type) => <span className="step-type">{type}</span>}
       />
       <Oryx.WorkflowStep.Status
         render={(status) => (
@@ -263,13 +261,17 @@ export function IntermediateStepsSection() {
       {steps.map((step, index) => (
         <div key={index} className={`step step-${step.type}`}>
           {step.type === "tool_call" && (
-            <span>Tool: {step.data.name} ({step.data.status})</span>
+            <span>
+              Tool: {step.data.name} ({step.data.status})
+            </span>
           )}
           {step.type === "thinking" && (
             <span>Thinking: {step.data.summary ?? "..."}</span>
           )}
           {step.type === "workflow" && (
-            <span>Step: {step.data.name} ({step.data.status})</span>
+            <span>
+              Step: {step.data.name} ({step.data.status})
+            </span>
           )}
         </div>
       ))}
@@ -286,7 +288,9 @@ Place intermediate step components inside your message list, typically before `O
 <Oryx.Messages.List>
   <Oryx.Message.User />
   <IntermediateStepsSection />
-  <Oryx.Message.Agent render={(content) => <MarkdownRenderer content={content} />} />
+  <Oryx.Message.Agent
+    render={(content) => <MarkdownRenderer content={content} />}
+  />
 </Oryx.Messages.List>
 ```
 
@@ -295,7 +299,11 @@ Place intermediate step components inside your message list, typically before `O
 # Backend SSE events <AnchorTag id="backend-events" />
 
 <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-5">
-  <p className="text-amber-800 text-sm mb-0"><strong>Note:</strong> These are the SSE events that Oryx listens for to populate intermediate step state. Your backend must emit these events for the components above to render data.</p>
+  <p className="text-amber-800 text-sm mb-0">
+    <strong>Note:</strong> These are the SSE events that Oryx listens for to
+    populate intermediate step state. Your backend must emit these events for
+    the components above to render data.
+  </p>
 </div>
 
 **Stage events**

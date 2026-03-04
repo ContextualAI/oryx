@@ -11,7 +11,11 @@ import {
   useOryxWorkflowStepItemContext,
 } from "../context";
 import type { OryxSteppingStage } from "../core/protocol";
-import type { OryxToolCall, OryxThinkingStep, OryxWorkflowStep } from "../core/types";
+import type {
+  OryxToolCall,
+  OryxThinkingStep,
+  OryxWorkflowStep,
+} from "../core/types";
 
 // ========== Current Stage ==========
 
@@ -29,7 +33,7 @@ export function OryxCurrentStageView({
   children,
 }: OryxCurrentStageViewProps): JSX.Element | null {
   const { state } = useOryxMessageContext();
-  
+
   if (!state.currentStage) {
     return null;
   }
@@ -66,7 +70,7 @@ export function OryxToolCallsListView({
   const { state } = useOryxMessageContext();
 
   let toolCalls = state.toolCalls;
-  
+
   if (filter === "active") {
     toolCalls = toolCalls.filter((tc) => tc.status === "executing");
   } else if (filter === "completed") {
@@ -78,10 +82,7 @@ export function OryxToolCallsListView({
   return (
     <>
       {toolCalls.map((toolCall) => (
-        <OryxToolCallItemProvider
-          key={toolCall.id}
-          payload={{ toolCall }}
-        >
+        <OryxToolCallItemProvider key={toolCall.id} payload={{ toolCall }}>
           {render?.(toolCall) ?? children}
         </OryxToolCallItemProvider>
       ))}
@@ -192,7 +193,7 @@ export function OryxThinkingListView({
   const { state } = useOryxMessageContext();
 
   let thinkingSteps = state.thinkingSteps;
-  
+
   if (filter === "active") {
     thinkingSteps = thinkingSteps.filter((ts) => !ts.isCompleted);
   } else if (filter === "completed") {
@@ -369,4 +370,3 @@ export function OryxWorkflowStepStatusView({
   );
   return <>{render(workflowStep.status)}</>;
 }
-

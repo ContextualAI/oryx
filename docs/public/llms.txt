@@ -6,7 +6,7 @@
 
 - [Introduction](https://oryx.contextual.ai): What Oryx is and how to get started.
 
-- [Installation](https://oryx.contextual.ai#installation): Install Oryx packages with pnpm or npm.
+- [Installation](https://oryx.contextual.ai#installation): Install Oryx packages with npm.
 
 - [Fetcher Setup](https://oryx.contextual.ai#fetcher): Create a fetcher for SSE streaming.
 
