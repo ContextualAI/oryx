@@ -92,7 +92,12 @@ export function createOryxSSEProxy(options: OryxProxyFactoryOptions) {
         try {
           requestBodyData = JSON.parse(text);
         } catch {
-          throw new Error("Invalid JSON in request body");
+          return createErrorResponse({
+            status: 500,
+            requestId: null,
+            errorBody: "Invalid JSON in request body",
+            mapErrorBody: options.mapErrorBody,
+          });
         }
       }
     }

@@ -6,6 +6,7 @@ import { XIcon } from "lucide-react";
 import {
   Oryx,
   type OryxRetrievalPreviewFetcher,
+  type OryxRetrievalPreviewMetadata,
 } from "@contextualai/oryx-react";
 
 import { IconButton } from "@/components/design-system/icon-button";
@@ -14,14 +15,23 @@ import { cn } from "@/lib/tailwind";
 /**
  * Fetcher function for retrieval preview metadata.
  * Returns the raw content metadata from the API response.
+ *
+ * Uses datastoreId for fallback fetching when available (works during streaming).
+ * Falls back to agent-scoped endpoint using messageId when datastoreId is not available.
  */
-const fetchRetrievalMetadata: OryxRetrievalPreviewFetcher = async ({
-  contentId,
-  messageId,
-}) => {
+const fetchRetrievalMetadata: OryxRetrievalPreviewFetcher<
+  Record<string, unknown>
+> = async ({ contentId, messageId, extras }) => {
+  const datastoreId = extras?.datastoreId as string | undefined;
   const params = new URLSearchParams();
-  params.set("messageId", messageId);
   params.set("contentId", contentId);
+
+  // Prefer datastore endpoint when datastoreId is available (works during streaming)
+  if (datastoreId) {
+    params.set("datastoreId", datastoreId);
+  } else {
+    params.set("messageId", messageId);
+  }
 
   const { data } = await axios.get(`/api/retrieval-info?${params.toString()}`);
   const first = data.content_metadatas?.[0] ?? null;
@@ -42,6 +52,10 @@ type RetrievalPreviewProps = {
    */
   messageId: string;
   /**
+   * Extras from the retrieval (e.g., datastoreId).
+   */
+  extras?: Record<string, unknown>;
+  /**
    * Callback when the close button is clicked.
    */
   onClose: () => void;
@@ -54,6 +68,7 @@ type RetrievalPreviewProps = {
 export function RetrievalPreview({
   contentId,
   messageId,
+  extras,
   onClose,
 }: RetrievalPreviewProps) {
   return (
@@ -61,6 +76,7 @@ export function RetrievalPreview({
       contentId={contentId}
       messageId={messageId}
       fetcher={fetchRetrievalMetadata}
+      extras={extras}
     >
       <div
         className={cn(
@@ -97,9 +113,75 @@ export function RetrievalPreview({
           </div>
         </Oryx.RetrievalPreview.Error>
 
-        <Oryx.RetrievalPreview.Content>
-          <Oryx.RetrievalPreview.Image />
-        </Oryx.RetrievalPreview.Content>
+        <Oryx.RetrievalPreview.Content
+          render={(metadata: OryxRetrievalPreviewMetadata) => {
+            // Prefer image if available (PDFs, HTML, etc.)
+            if (metadata.page_img) {
+              return <Oryx.RetrievalPreview.Image />;
+            }
+            // Fall back to text content (tabular, plain text, etc.)
+            if (metadata.content_text) {
+              const text = metadata.content_text;
+              // Try to parse as JSON for tabular data
+              try {
+                const parsed = JSON.parse(text);
+                if (parsed.data && Array.isArray(parsed.data)) {
+                  return (
+                    <div className="p-4 overflow-x-auto">
+                      {parsed.query && (
+                        <pre className="mb-4 p-3 bg-neutral-100 rounded text-xs overflow-x-auto">
+                          {parsed.query}
+                        </pre>
+                      )}
+                      <table className="w-full text-sm border-collapse">
+                        {parsed.columns && (
+                          <thead>
+                            <tr className="bg-neutral-100">
+                              {parsed.columns.map((col: string, i: number) => (
+                                <th
+                                  key={i}
+                                  className="border p-2 text-left font-medium"
+                                >
+                                  {col}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                        )}
+                        <tbody>
+                          {parsed.data.map((row: any[], rowIdx: number) => (
+                            <tr key={rowIdx}>
+                              {(Array.isArray(row) ? row : [row]).map(
+                                (cell, cellIdx) => (
+                                  <td key={cellIdx} className="border p-2">
+                                    {cell === null ? "NULL" : String(cell)}
+                                  </td>
+                                ),
+                              )}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
+                }
+              } catch {
+                // Not JSON, render as plain text
+              }
+              return (
+                <div className="p-4">
+                  <pre className="whitespace-pre-wrap text-sm">{text}</pre>
+                </div>
+              );
+            }
+            // No content available
+            return (
+              <div className="p-4 text-sm text-neutral-600">
+                No preview available for this content.
+              </div>
+            );
+          }}
+        />
       </div>
     </Oryx.RetrievalPreview.Root>
   );

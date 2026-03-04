@@ -4,20 +4,25 @@
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "packages/*",
+    "examples/*",
+    "docs"
+  ],
   "scripts": {
-    "build": "pnpm --filter oryx-react build",
-    "dev": "pnpm --filter oryx-react dev",
-    "example": "pnpm --filter basic-usage dev",
+    "build": "npm run build -w packages/oryx-react",
+    "dev": "npm run dev -w packages/oryx-react",
+    "example": "npm run dev -w examples/basic-usage",
     "lint": "prettier --check .",
     "lint:fix": "prettier --write .",
-    "typecheck": "pnpm --filter oryx-react typecheck"
+    "typecheck": "npm run typecheck -w packages/oryx-react"
   },
   "devDependencies": {
     "prettier": "^3.4.2",
     "typescript": "^5.8.3"
   },
   "engines": {
-    "node": ">=20",
-    "pnpm": ">=9"
-  }
+    "node": ">=20"
+  },
+  "packageManager": "npm@10.9.2"
 }

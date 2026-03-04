@@ -14,8 +14,8 @@ cd oryx
 2. Install dependencies and build all packages:
 
 ```bash
-pnpm install
-pnpm build
+npm install
+npm run build
 ```
 
 3. Create a `.env.local` file in this directory (`examples/basic-usage/`) with your API credentials:
@@ -28,13 +28,13 @@ CONTEXTUAL_API_KEY=your_api_key_here
 4. Run the development server:
 
 ```bash
-pnpm example
+npm run example
 ```
 
 Or from this directory:
 
 ```bash
-pnpm dev
+npm run dev
 ```
 
 ## How it works

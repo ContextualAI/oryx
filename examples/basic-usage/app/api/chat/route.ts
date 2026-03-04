@@ -8,7 +8,7 @@ const CONTEXTUAL_API_BASE_URL =
 export const POST = createOryxSSEProxy({
   baseUrl: CONTEXTUAL_API_BASE_URL,
   transform: () => ({
-    url: `/v1/agents/${CONTEXTUAL_AGENT_ID}/query`,
+    url: `/v1/agents/${CONTEXTUAL_AGENT_ID}/query?include_retrieval_content_text=true`,
   }),
   extendHeaders: () => ({
     Authorization: `Bearer ${CONTEXTUAL_API_KEY}`,

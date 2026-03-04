@@ -153,7 +153,9 @@ Place intermediate step components inside your message list, typically before `O
   <Oryx.Message.User />
   <RetrievalsSection onSelect={setSelection} />
   <IntermediateStepsSection />
-  <Oryx.Message.Agent render={(content) => <MarkdownRenderer content={content} />} />
+  <Oryx.Message.Agent
+    render={(content) => <MarkdownRenderer content={content} />}
+  />
 </Oryx.Messages.List>
 ```
 

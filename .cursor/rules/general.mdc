@@ -2,4 +2,4 @@
 alwaysApply: true
 ---
 
-- Always use `pnpm` (never npm or yarn) for any install, script, or package management tasks.
+- Always use `npm` (never pnpm or yarn) for any install, script, or package management tasks.

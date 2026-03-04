@@ -21,14 +21,16 @@ function RetrievalItemButton() {
     <button
       type={"button"}
       className={cn(
-        "max-w-full flex items-center gap-1 cursor-pointer",
-        "text-xs truncate text-neutral-400 hover:text-neutral-500",
+        "max-w-full flex items-center gap-1",
+        "text-xs truncate",
+        "cursor-pointer text-neutral-400 hover:text-neutral-500",
       )}
       onClick={() => {
         if (messageId) {
           selectionContext?.setSelection({
             contentId: retrieval.contentId,
             messageId,
+            extras: retrieval.extras,
           });
         }
       }}
